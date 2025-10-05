@@ -1,0 +1,290 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #1f1f1f;
+  color: #f0f0f0;
+  display: flex;
+}
+
+.sidebar {
+  width: 220px;
+  background: #111;
+  border-right: 2px solid #00ffe0;
+  padding: 20px;
+  box-shadow: 0 0 10px #00ffe0;
+  position: fixed;
+  height: 100vh;
+  z-index: 20; /* Ensure sidebar is on top */
+}
+
+.sidebar h2 {
+  color: #00ffe0;
+  text-shadow: 0 0 10px #00ffe0;
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.sidebar li:hover {
+  background: #00ffe0;
+  color: #111;
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 60px;
+  width: calc(100% - 220px); /* Adjusted for sidebar */
+  left: 220px; /* Position starts after sidebar */
+  background: #111;
+  border-bottom: 2px solid #00ffe0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 20px;
+  box-shadow: 0 2px 10px #00ffe0;
+  z-index: 10;
+}
+
+.profile-icon img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #00ffe0;
+  box-shadow: 0 0 10px #00ffe0;
+  cursor: pointer;
+}
+
+.profile-menu {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  background: #222;
+  border: 2px solid #00ffe0;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 0 10px #00ffe0;
+}
+
+.profile-menu button {
+  background: none;
+  border: none;
+  color: #00ffe0;
+  padding: 8px 12px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.profile-menu.hidden {
+  display: none;
+}
+
+.main-content {
+  margin-left: 240px; /* Increased margin to ensure no overlap */
+  margin-top: 80px;  /* Increased margin to ensure no overlap */
+  padding: 20px;
+  width: calc(100% - 280px); /* Added width calculation */
+}
+
+.zone {
+  display: none;
+  margin-top: 1px;
+  margin-left: 200px;
+}
+
+canvas {
+  margin-top: 20px;
+  border: 3px solid #00ffe0;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #00ffe0;
+  max-width: 100%;
+}
+
+#galleryPreview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.gallery-item {
+  width: 120px;
+  height: 120px;
+  border: 3px solid #00ffe0;
+  border-radius: 12px;
+  box-shadow: 0 0 15px #00ffe0;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden; /* To contain the overlay */
+}
+
+/* New styles for hover icons */
+.gallery-item-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-item-overlay {
+  opacity: 1;
+}
+
+.gallery-item-overlay a,
+.gallery-item-overlay span {
+  color: #00ffe0;
+  font-size: 28px;
+  cursor: pointer;
+  margin: 0 10px;
+  text-decoration: none;
+  text-shadow: 0 0 8px #00ffe0;
+}
+
+.gallery-item::after {
+  content: "EX";
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 12px;
+  color: #00ffe0;
+  background: #111;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* New styles for Image Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+.modal-content {
+  max-width: 90vw;
+  max-height: 90vh;
+  border: 3px solid #00ffe0;
+  border-radius: 12px;
+  box-shadow: 0 0 30px #00ffe0;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  color: #00ffe0;
+  font-size: 50px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 220px; /* Align with sidebar */
+  width: calc(100% - 220px); /* Adjust width for sidebar */
+  height: 40px;
+  background: #111;
+  border-top: 2px solid #00ffe0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #00ffe0;
+  font-size: 14px;
+  box-shadow: 0 -2px 10px #00ffe0;
+  z-index: 10;
+}
+.ad-container{
+  margin-top: 20px;
+  text-align: center;
+}
+.converterZone input[type="file"] {
+  display: block;
+  margin: 20px auto;
+  padding: 10px;
+  border: 2px solid #00ffe0;
+  border-radius: 8px;
+  background: #111;
+  color: #00ffe0;
+  cursor: pointer;
+}
+.galleryupload input[type="file"] {
+  display: block;
+  margin: 20px auto;
+  padding: 10px;
+  border: 2px solid #00ffe0;
+  border-radius: 8px;
+  background: #111;
+  color: #00ffe0;
+  cursor: pointer;
+  margin-top: 100000px;
+  margin-bottom: 20px;
+  color: aqua;
+  padding-top: 1000px;
+}
+.galleryupload button {
+  display: block;
+  margin: 0 auto 20px auto;
+  padding: 10px 20px;
+  border: 2px solid #00ffe0;
+  border-radius: 8px;
+  background: #111;
+  color: #00ffe0;
+  cursor: pointer;
+}
+.galleryupload button:hover {
+  background: #00ffe0;
+  color: #111;
+}
+.galleryupload {
+  background: #00ffe0;
+  color: aqua;
+  padding-top: 1000px;
+  }
+#galleryupload {
+  background: #00ffe0;
+  color: aqua;
+  padding-top: 1000px;
+  margin-top: 100000px;
+  }
+.uplodadgallerybutton {
+  display: block;
+  margin-top: 1000px;
+  padding: 10px 20px;
+  border: 2px solid #00ffe0;
+  border-radius: 8px;
+  background: #111;
+  color: #00ffe0;
+  cursor: pointer;
+}
+
